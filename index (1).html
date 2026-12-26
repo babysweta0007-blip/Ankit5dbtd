@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@4nkit.shop - Social Media Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+        header p {
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
+        }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 1.8rem;
+            color: #22c55e;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        .btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background-color: #0ea5e9;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 360px;
+            width: 100%;
+            border: 1px solid #38bdf8;
+        }
+        .modal-content h3 {
+            margin-bottom: 8px;
+            color: #38bdf8;
+        }
+        .modal-content img {
+            width: 210px;
+            height: 210px;
+            border-radius: 10px;
+            background: #fff;
+            padding: 8px;
+            margin: 12px auto;
+            display: block;
+        }
+        .upi-box {
+            background: #0f172a;
+            border: 1px dashed #38bdf8;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+        }
+        .copy-btn {
+            background: #22c55e;
+            color: #0f172a;
+            margin-top: 6px;
+        }
+        .copy-btn:hover {
+            background: #16a34a;
+        }
+        .close-btn {
+            background: #ef4444;
+            color: #fff;
+            margin-top: 10px;
+        }
+        .close-btn:hover {
+            background: #dc2626;
+        }
+        footer {
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>@4nkit.shop</h1>
+        <p>Fast & Reliable Social Media Services</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>1,000 Followers</h2>
+            <p>High Quality • Instant Start</p>
+            <div class="price">₹49</div>
+            <button class="btn" onclick="openPayment('1,000 Followers', '49')">Buy Now</button>
+        </div>
+
+        <div class="card">
+            <h2>5,000 Followers</h2>
+            <p>Best Value • Fast Delivery</p>
+            <div class="price">₹199</div>
+            <button class="btn" onclick="openPayment('5,000 Followers', '199')">Buy Now</button>
+        </div>
+
+        <div class="card">
+            <h2>10,000 Views</h2>
+            <p>Reel / Post Views • Safe</p>
+            <div class="price">₹29</div>
+            <button class="btn" onclick="openPayment('10,000 Views', '29')">Buy Now</button>
+        </div>
+    </div>
+
+    <!-- QR Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <h3 id="itemTitle">Pay Now</h3>
+            <p>Amount: <strong id="itemAmount">₹0</strong></p>
+
+            <img id="qrImage" src="" alt="UPI QR Code">
+
+            <div class="upi-box">
+                UPI ID: <strong id="upiText">ankit.jmp@fam</strong>
+            </div>
+
+            <button class="btn copy-btn" onclick="copyUpi()">Copy UPI ID</button>
+
+            <p style="font-size: 0.82rem; color: #cbd5e1; margin-top: 10px;">
+                QR scan karke ya UPI ID par payment karein aur screenshot share karein.
+            </p>
+
+            <button class="btn close-btn" onclick="closePayment()">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 @4nkit.shop • All rights reserved
+    </footer>
+
+    <script>
+        const UPI_ID = "ankit.jmp@fam";
+        const PAYEE_NAME = "Ankit Kumar";
+
+        function openPayment(item, price) {
+            document.getElementById('itemTitle').innerText = item;
+            document.getElementById('itemAmount').innerText = '₹' + price;
+            document.getElementById('upiText').innerText = UPI_ID;
+
+            const upiString = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${encodeURIComponent(price)}&cu=INR`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiString)}`;
+
+            document.getElementById('qrImage').src = qrUrl;
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        function copyUpi() {
+            navigator.clipboard.writeText(UPI_ID).then(() => {
+                alert("UPI ID copy ho gayi: " + UPI_ID);
+            }).catch(() => {
+                alert("UPI ID: " + UPI_ID);
+            });
+        }
+    </script>
+
+</body>
+</html>
+
